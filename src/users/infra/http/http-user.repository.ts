@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { UserRepository } from '@/users/domain/repositories/user.repository';
-import { User } from '@/prisma/generated/prisma/client';
+import { User } from 'prisma/generated/prisma/client';
 import { UpdateUserPasswordInput } from '@/users/domain/inputs/update-user-password.input';
 import { CreateUserInput } from '@/users/domain/inputs/create-user.input';
 import { UpdateUserInput } from '@/users/domain/inputs/update-user.input';

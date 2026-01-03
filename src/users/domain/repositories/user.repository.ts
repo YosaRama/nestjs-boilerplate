@@ -1,4 +1,4 @@
-import { User } from 'src/prisma/generated/prisma/client';
+import { User } from 'prisma/generated/prisma/client';
 
 import { CreateUserInput } from '@/users/domain/inputs/create-user.input';
 import { UpdateUserInput } from '@/users/domain/inputs/update-user.input';
