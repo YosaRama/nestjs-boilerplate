@@ -1,11 +1,12 @@
 import { Module } from '@nestjs/common';
 import { UsersController } from './users.controller';
 import { UsersService } from './users.service';
+import { CommonModule } from '@/common/common.module';
+import { PrismaModule } from '@/prisma/prisma.module';
 import { PrismaUserAdapter } from './adapters/prisma-user.adapter';
-import { PasswordService } from '@/common/password/password.service';
 
 @Module({
-  imports: [PasswordService],
+  imports: [CommonModule, PrismaModule],
   controllers: [UsersController],
   providers: [
     UsersService,
