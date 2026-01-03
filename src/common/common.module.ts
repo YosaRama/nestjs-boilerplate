@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { PasswordService } from './password/password.service';
+import { PasswordService } from './services/password/password.service';
 
 @Module({
   providers: [PasswordService],

@@ -8,9 +8,9 @@ import {
   Body,
   Patch,
 } from '@nestjs/common';
-import { UsersService } from './users.service';
-import { CreateUserDto } from './dtos/create-user.dto';
-import { UpdateUserDto } from './dtos/update-user.dto';
+import { UsersService } from '@/users/users.service';
+import { CreateUserDto } from '@/users/dtos/create-user.dto';
+import { UpdateUserDto } from '@/users/dtos/update-user.dto';
 
 @Controller({ path: 'users', version: '1' })
 export class UsersController {

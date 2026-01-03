@@ -1,4 +1,4 @@
-export interface CreateUserData {
+export interface CreateUserInput {
   name: string;
   email: string;
   password: string;

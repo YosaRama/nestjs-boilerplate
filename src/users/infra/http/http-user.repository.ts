@@ -1,8 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import { UserRepository } from '@/users/repositories/user.repository';
+import { UserRepository } from '@/users/domain/repositories/user.repository';
 import { User } from '@/prisma/generated/prisma/client';
-import { UpdateUserPasswordData } from '../repositories/update-user-password.repository';
-import { CreateUserData } from '../repositories/create-user.repository';
+import { UpdateUserPasswordInput } from '@/users/domain/inputs/update-user-password.input';
+import { CreateUserInput } from '@/users/domain/inputs/create-user.input';
+import { UpdateUserInput } from '@/users/domain/inputs/update-user.input';
 
 @Injectable()
 export class HttpUserAdapter implements UserRepository {
@@ -26,7 +27,7 @@ export class HttpUserAdapter implements UserRepository {
     return data;
   }
 
-  async create(data: CreateUserData): Promise<User> {
+  async create(data: CreateUserInput): Promise<User> {
     const response = await fetch('https://api.example.com/users', {
       method: 'POST',
       headers: {
@@ -38,7 +39,7 @@ export class HttpUserAdapter implements UserRepository {
     return userData;
   }
 
-  async update(id: string, data: any): Promise<User> {
+  async update(id: string, data: UpdateUserInput): Promise<User> {
     const response = await fetch(`https://api.example.com/users/${id}`, {
       method: 'PUT',
       headers: {
@@ -52,7 +53,7 @@ export class HttpUserAdapter implements UserRepository {
 
   async updatePassword(
     id: string,
-    data: UpdateUserPasswordData,
+    data: UpdateUserPasswordInput,
   ): Promise<User> {
     const response = await fetch(
       `https://api.example.com/users/${id}/password`,

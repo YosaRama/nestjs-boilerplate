@@ -1,10 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '@/prisma/prisma.service';
-import { UserRepository } from '@/users/repositories/user.repository';
+import { UserRepository } from '@/users/domain/repositories/user.repository';
 
-import { CreateUserData } from '@/users/repositories/create-user.repository';
-import { UpdateUserData } from '@/users/repositories/update-user.repository';
-import { UpdateUserPasswordData } from '@/users/repositories/update-user-password.repository';
+import { CreateUserInput } from '@/users/domain/inputs/create-user.input';
+import { UpdateUserInput } from '@/users/domain/inputs/update-user.input';
+import { UpdateUserPasswordInput } from '@/users/domain/inputs/update-user-password.input';
 
 @Injectable()
 export class PrismaUserAdapter implements UserRepository {
@@ -22,7 +22,7 @@ export class PrismaUserAdapter implements UserRepository {
     return await this.prisma.user.findUnique({ where: { email } });
   }
 
-  async create(dto: CreateUserData) {
+  async create(dto: CreateUserInput) {
     return await this.prisma.user.create({
       data: {
         name: dto.name,
@@ -32,11 +32,11 @@ export class PrismaUserAdapter implements UserRepository {
     });
   }
 
-  async update(id: string, data: UpdateUserData) {
+  async update(id: string, data: UpdateUserInput) {
     return await this.prisma.user.update({ where: { id }, data });
   }
 
-  async updatePassword(id: string, data: UpdateUserPasswordData) {
+  async updatePassword(id: string, data: UpdateUserPasswordInput) {
     return await this.prisma.user.update({
       where: { id },
       data: { password: data.password },

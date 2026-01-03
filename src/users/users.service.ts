@@ -1,9 +1,10 @@
 import { Injectable, Inject } from '@nestjs/common';
 
-import { CreateUserDto } from './dtos/create-user.dto';
-import { UpdateUserDto } from './dtos/update-user.dto';
-import type { UserRepository } from './repositories/user.repository';
-import { PasswordService } from 'src/common/password/password.service';
+import type { UserRepository } from '@/users/domain/repositories/user.repository';
+import { PasswordService } from '@/common/services/password/password.service';
+import { UserNotFoundException } from '@/users/errors/user-not-found.exception';
+import { CreateUserInput } from '@/users/domain/inputs/create-user.input';
+import { UpdateUserInput } from '@/users/domain/inputs/update-user.input';
 
 @Injectable()
 export class UsersService {
@@ -13,20 +14,28 @@ export class UsersService {
     private readonly passwordService: PasswordService,
   ) {}
 
-  findAll() {
-    return this.userRepo.findAll();
+  async findAll() {
+    const result = await this.userRepo.findAll();
+    return result;
   }
 
-  findOne(id: string) {
-    return this.userRepo.findById(id);
+  async findOne(id: string) {
+    const result = await this.userRepo.findById(id);
+
+    if (!result) {
+      throw new UserNotFoundException(id);
+    }
+
+    return result;
   }
 
-  async create(dto: CreateUserDto) {
+  async create(dto: CreateUserInput) {
     const hashedPassword = await this.passwordService.hash(dto.password);
     return this.userRepo.create({ ...dto, password: hashedPassword });
   }
 
-  update(id: string, dto: UpdateUserDto) {
+  async update(id: string, dto: UpdateUserInput) {
+    await this.findOne(id);
     return this.userRepo.update(id, dto);
   }
 
